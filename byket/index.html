@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbe8ee">
+<title>🌹</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.94) 0%, rgba(255,255,255,.42) 35%, transparent 68%),
+      linear-gradient(145deg, #fff6f8 0%, #f9e1e9 48%, #f4d5df 100%);
+    color: #85364f;
+  }
+  .scene {
+    width: min(100vw, 900px);
+    min-height: 100svh;
+    padding: 24px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .phrase {
+    order: 0;
+    margin: 0 0 -4px;
+    padding: 0 10px;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(31px, 5.3vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    color: #923c59;
+    opacity: 0;
+    transform: translateY(10px);
+    text-shadow: 0 2px 18px rgba(255,255,255,.75);
+    transition: opacity 1.3s ease, transform 1.3s ease;
+    z-index: 2;
+  }
+  .phrase.visible { opacity: 1; transform: translateY(0); }
+  .bouquet-wrap {
+    width: min(100%, 690px);
+    margin: 0 auto;
+    position: relative;
+    filter: drop-shadow(0 18px 20px rgba(139, 55, 83, .12));
+  }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .stem {
+    fill: none;
+    stroke: #5d8965;
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    stroke-dasharray: 520;
+    stroke-dashoffset: 520;
+    transition: stroke-dashoffset 1.45s cubic-bezier(.2,.7,.2,1);
+  }
+  .stem.visible { stroke-dashoffset: 0; }
+  .leaf {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(.2) rotate(-18deg);
+    transition: opacity .65s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .leaf.visible { opacity: 1; transform: scale(1) rotate(0); }
+  .bloom {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(.12) rotate(-16deg);
+    transition: opacity .85s ease, transform 1.15s cubic-bezier(.16,.85,.22,1.18);
+  }
+  .bloom.visible { opacity: 1; transform: scale(1) rotate(0); }
+  .paper, .paper-fold, .bow { opacity: 0; transition: opacity .9s ease; }
+  .paper.visible, .paper-fold.visible, .bow.visible { opacity: 1; }
+  .floating-petal {
+    position: absolute;
+    width: 12px;
+    height: 18px;
+    border-radius: 90% 10% 90% 10%;
+    background: linear-gradient(145deg, #ffdce6, #d96e8d);
+    opacity: 0;
+    pointer-events: none;
+    animation: drift 8s ease-in-out infinite;
+  }
+  .p1 { left: 10%; top: 38%; animation-delay: 1s; }
+  .p2 { right: 12%; top: 25%; animation-delay: 3.2s; transform: scale(.75); }
+  .p3 { right: 17%; bottom: 18%; animation-delay: 5s; transform: scale(.6); }
+  @keyframes drift {
+    0%, 100% { opacity: 0; translate: 0 12px; rotate: 0deg; }
+    18% { opacity: .65; }
+    55% { opacity: .5; translate: 18px -38px; rotate: 65deg; }
+    85% { opacity: 0; translate: 28px -75px; rotate: 115deg; }
+  }
+  @media (max-width: 560px) {
+    .scene { padding: 20px 8px; }
+    .phrase { font-size: clamp(29px, 8vw, 39px); margin-bottom: 4px; }
+    .bouquet-wrap { width: 108%; max-width: 600px; margin-left: -4%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<main class="scene">
+  <h1 class="phrase" id="phrase">Цветы которые не завянут для Сабико..</h1>
+  <div class="bouquet-wrap" aria-label="Букет из роз">
+    <span class="floating-petal p1"></span>
+    <span class="floating-petal p2"></span>
+    <span class="floating-petal p3"></span>
+    <svg viewBox="0 0 600 470" role="img" aria-label="Пять роз в розовой упаковке">
+      <defs>
+        <linearGradient id="petalOuter" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffd5e0"/><stop offset=".48" stop-color="#ef91ac"/><stop offset="1" stop-color="#c84f76"/>
+        </linearGradient>
+        <linearGradient id="petalInner" x1="0" y1="0" x2=".9" y2="1">
+          <stop offset="0" stop-color="#ffcfdd"/><stop offset="1" stop-color="#d95d83"/>
+        </linearGradient>
+        <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fffafb"/><stop offset=".55" stop-color="#f7dce5"/><stop offset="1" stop-color="#e9bdcc"/>
+        </linearGradient>
+        <linearGradient id="paperEdge" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#e8b9c9" stop-opacity=".35"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Стебли -->
+      <g>
+        <path class="stem" style="transition-delay:.05s" d="M300 350 C266 273 196 194 155 125"/>
+        <path class="stem" style="transition-delay:.20s" d="M300 350 C278 260 246 154 245 91"/>
+        <path class="stem" style="transition-delay:.35s" d="M300 350 C300 250 300 145 300 73"/>
+        <path class="stem" style="transition-delay:.50s" d="M300 350 C322 260 354 157 355 96"/>
+        <path class="stem" style="transition-delay:.65s" d="M300 350 C340 278 407 204 445 132"/>
+      </g>
+
+      <!-- Листья -->
+      <g transform="translate(226 248) rotate(-22)">
+        <g class="leaf" style="transition-delay:1.55s">
+          <path d="M0 0 C-43 -42 -82 -24 -66 5 C-48 34 -18 22 0 0Z" fill="#6d9a72"/>
+          <path d="M-4 2 Q-39 -12 -62 1" fill="none" stroke="#4f7e5c" stroke-width="2"/>
+        </g>
+      </g>
+      <g transform="translate(354 255) rotate(18)">
+        <g class="leaf" style="transition-delay:1.7s">
+          <path d="M0 0 C43 -42 82 -24 66 5 C48 34 18 22 0 0Z" fill="#78a77a"/>
+          <path d="M4 2 Q39 -12 62 1" fill="none" stroke="#4f7e5c" stroke-width="2"/>
+        </g>
+      </g>
+      <g transform="translate(268 204) rotate(-15)">
+        <g class="leaf" style="transition-delay:1.85s">
+          <path d="M0 0 C-34 -36 -67 -20 -52 5 C-37 27 -14 18 0 0Z" fill="#6d9a72"/>
+          <path d="M-3 1 Q-31 -10 -49 2" fill="none" stroke="#4f7e5c" stroke-width="1.7"/>
+        </g>
+      </g>
+      <g transform="translate(330 200) rotate(16)">
+        <g class="leaf" style="transition-delay:2s">
+          <path d="M0 0 C34 -36 67 -20 52 5 C37 27 14 18 0 0Z" fill="#78a77a"/>
+          <path d="M3 1 Q31 -10 49 2" fill="none" stroke="#4f7e5c" stroke-width="1.7"/>
+        </g>
+      </g>
+
+      <!-- Розы: позиция каждой розы отделена от анимации бутона -->
+      <g transform="translate(155 122) scale(.88)">
+        <g class="bloom" style="transition-delay:2.05s">
+          <g fill="url(#petalOuter)">
+            <ellipse cy="-13" rx="17" ry="25"/><ellipse cy="-13" rx="17" ry="25" transform="rotate(60)"/><ellipse cy="-13" rx="17" ry="25" transform="rotate(120)"/>
+            <ellipse cy="-13" rx="17" ry="25" transform="rotate(180)"/><ellipse cy="-13" rx="17" ry="25" transform="rotate(240)"/><ellipse cy="-13" rx="17" ry="25" transform="rotate(300)"/>
+          </g>
+          <g fill="url(#petalInner)">
+            <ellipse cy="-8" rx="11" ry="17"/><ellipse cy="-8" rx="11" ry="17" transform="rotate(72)"/><ellipse cy="-8" rx="11" ry="17" transform="rotate(144)"/><ellipse cy="-8" rx="11" ry="17" transform="rotate(216)"/><ellipse cy="-8" rx="11" ry="17" transform="rotate(288)"/>
+          </g>
+          <path d="M-7 2 C-12 -10 4 -18 12 -7 C20 4 7 16 -3 12 C-13 8 -10 -3 -2 -5 C5 -7 9 0 4 4" fill="none" stroke="#a6385d" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g transform="translate(245 87) scale(.94)">
+        <g class="bloom" style="transition-delay:2.32s">
+          <g fill="url(#petalOuter)"><ellipse cy="-14" rx="18" ry="26"/><ellipse cy="-14" rx="18" ry="26" transform="rotate(60)"/><ellipse cy="-14" rx="18" ry="26" transform="rotate(120)"/><ellipse cy="-14" rx="18" ry="26" transform="rotate(180)"/><ellipse cy="-14" rx="18" ry="26" transform="rotate(240)"/><ellipse cy="-14" rx="18" ry="26" transform="rotate(300)"/></g>
+          <g fill="url(#petalInner)"><ellipse cy="-8" rx="12" ry="18"/><ellipse cy="-8" rx="12" ry="18" transform="rotate(72)"/><ellipse cy="-8" rx="12" ry="18" transform="rotate(144)"/><ellipse cy="-8" rx="12" ry="18" transform="rotate(216)"/><ellipse cy="-8" rx="12" ry="18" transform="rotate(288)"/></g>
+          <path d="M-7 2 C-12 -10 4 -18 12 -7 C20 4 7 16 -3 12 C-13 8 -10 -3 -2 -5 C5 -7 9 0 4 4" fill="none" stroke="#a6385d" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g transform="translate(300 69) scale(1.06)">
+        <g class="bloom" style="transition-delay:2.59s">
+          <g fill="url(#petalOuter)"><ellipse cy="-14" rx="19" ry="28"/><ellipse cy="-14" rx="19" ry="28" transform="rotate(60)"/><ellipse cy="-14" rx="19" ry="28" transform="rotate(120)"/><ellipse cy="-14" rx="19" ry="28" transform="rotate(180)"/><ellipse cy="-14" rx="19" ry="28" transform="rotate(240)"/><ellipse cy="-14" rx="19" ry="28" transform="rotate(300)"/></g>
+          <g fill="url(#petalInner)"><ellipse cy="-8" rx="12" ry="19"/><ellipse cy="-8" rx="12" ry="19" transform="rotate(72)"/><ellipse cy="-8" rx="12" ry="19" transform="rotate(144)"/><ellipse cy="-8" rx="12" ry="19" transform="rotate(216)"/><ellipse cy="-8" rx="12" ry="19" transform="rotate(288)"/></g>
+          <path d="M-7 2 C-12 -10 4 -18 12 -7 C20 4 7 16 -3 12 C-13 8 -10 -3 -2 -5 C5 -7 9 0 4 4" fill="none" stroke="#a6385d" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g transform="translate(355 94) scale(.94)">
+        <g class="bloom" style="transition-delay:2.86s">
+          <g fill="url(#petalOuter)"><ellipse cy="-14" rx="18" ry="26"/><ellipse cy="-14" rx="18" ry="26" transform="rotate(60)"/><ellipse cy="-14" rx="18" ry="26" transform="rotate(120)"/><ellipse cy="-14" rx="18" ry="26" transform="rotate(180)"/><ellipse cy="-14" rx="18" ry="26" transform="rotate(240)"/><ellipse cy="-14" rx="18" ry="26" transform="rotate(300)"/></g>
+          <g fill="url(#petalInner)"><ellipse cy="-8" rx="12" ry="18"/><ellipse cy="-8" rx="12" ry="18" transform="rotate(72)"/><ellipse cy="-8" rx="12" ry="18" transform="rotate(144)"/><ellipse cy="-8" rx="12" ry="18" transform="rotate(216)"/><ellipse cy="-8" rx="12" ry="18" transform="rotate(288)"/></g>
+          <path d="M-7 2 C-12 -10 4 -18 12 -7 C20 4 7 16 -3 12 C-13 8 -10 -3 -2 -5 C5 -7 9 0 4 4" fill="none" stroke="#a6385d" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g transform="translate(445 129) scale(.87)">
+        <g class="bloom" style="transition-delay:3.13s">
+          <g fill="url(#petalOuter)"><ellipse cy="-13" rx="17" ry="25"/><ellipse cy="-13" rx="17" ry="25" transform="rotate(60)"/><ellipse cy="-13" rx="17" ry="25" transform="rotate(120)"/><ellipse cy="-13" rx="17" ry="25" transform="rotate(180)"/><ellipse cy="-13" rx="17" ry="25" transform="rotate(240)"/><ellipse cy="-13" rx="17" ry="25" transform="rotate(300)"/></g>
+          <g fill="url(#petalInner)"><ellipse cy="-8" rx="11" ry="17"/><ellipse cy="-8" rx="11" ry="17" transform="rotate(72)"/><ellipse cy="-8" rx="11" ry="17" transform="rotate(144)"/><ellipse cy="-8" rx="11" ry="17" transform="rotate(216)"/><ellipse cy="-8" rx="11" ry="17" transform="rotate(288)"/></g>
+          <path d="M-7 2 C-12 -10 4 -18 12 -7 C20 4 7 16 -3 12 C-13 8 -10 -3 -2 -5 C5 -7 9 0 4 4" fill="none" stroke="#a6385d" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- Упаковка -->
+      <path class="paper" d="M174 244 Q300 306 426 244 L369 421 Q300 457 231 421Z" fill="url(#paperGrad)" stroke="#e6b9c8" stroke-width="2" style="transition-delay:3.35s"/>
+      <path class="paper-fold" d="M174 244 Q300 316 426 244 L410 287 Q300 347 190 287Z" fill="url(#paperEdge)" stroke="#efd0da" stroke-width="1.2" style="transition-delay:3.5s"/>
+      <path class="paper-fold" d="M231 421 Q300 390 369 421 L300 455Z" fill="#e8b8c8" opacity=".8" style="transition-delay:3.5s"/>
+      <g class="bow" style="transition-delay:3.7s">
+        <path d="M300 360 C272 329 239 340 257 365 C270 383 287 375 300 366 C313 375 330 383 343 365 C361 340 328 329 300 360Z" fill="#b94e70" stroke="#963653" stroke-width="2"/>
+        <path d="M300 363 L289 407 L306 402 L311 365Z" fill="#a63e61"/>
+        <ellipse cx="300" cy="365" rx="10" ry="8" fill="#e58aa5"/>
+      </g>
+    </svg>
+  </div>
+</main>
+<script>
+  // Букет собирается сам при открытии страницы.
+  const after = (selector, delay) => {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      window.setTimeout(() => element.classList.add('visible'), delay + index * 120);
+    });
+  };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    after('.stem', 250);
+    after('.leaf', 1550);
+    after('.bloom', 2050);
+    after('.paper', 3420);
+    after('.paper-fold', 3500);
+    after('.bow', 3660);
+    window.setTimeout(() => document.getElementById('phrase').classList.add('visible'), 3900);
+    document.querySelectorAll('.floating-petal').forEach((petal, i) => {
+      window.setTimeout(() => petal.style.opacity = '.6', 4200 + i * 350);
+    });
+  });
+</script>
+</body>
+</html>
